@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Reto 4 - Calculadora Básica</title>
+</head>
+<body>
+
+    <div class="contenedor-calculadora">
+        
+        <h1>Calculadora básica</h1>
+
+        <input type="text" id="pantalla" readonly>
+        
+            <div class="grid-botones">
+                <button class="limpiar" onclick="limpiar()">C</button>
+                <button class="borrar-uno" onclick="borrarUno()">←</button>
+                <button class="operador" onclick="presionarNumero('/')">/</button>
+
+                <button onclick="presionarNumero('7')">7</button>
+                <button onclick="presionarNumero('8')">8</button>
+                <button onclick="presionarNumero('9')">9</button>
+                <button class="operador" onclick="presionarNumero('*')">*</button>
+                
+                <button onclick="presionarNumero('4')">4</button>
+                <button onclick="presionarNumero('5')">5</button>
+                <button onclick="presionarNumero('6')">6</button>
+                <button class="operador" onclick="presionarNumero('-')">-</button>
+                
+                <button onclick="presionarNumero('1')">1</button>
+                <button onclick="presionarNumero('2')">2</button>
+                <button onclick="presionarNumero('3')">3</button>
+                <button class="operador mas" onclick="presionarNumero('+')">+</button>
+
+                
+                <button class="punto" onclick="presionarNumero('.')">.</button>
+                <button class="cero" onclick="presionarNumero('0')">0</button>
+                <button class="resultado" onclick="calcular()">=</button>
+            </div>
+    </div>
+
+    <script>
+        const pantalla = document.getElementById('pantalla');
+        
+        // Variable de control: guarda "true" si la pantalla muestra un resultado final
+        let esResultadoFinal = false;
+
+        function presionarNumero(valor) {
+            // Si hay un resultado en pantalla y presionas un número, limpiamos para empezar una nueva operación
+            if (esResultadoFinal) {
+                pantalla.value = '';
+                esResultadoFinal = false;
+            }
+            pantalla.value += valor;
+        }
+
+        function limpiar() {
+            pantalla.value = '';
+            esResultadoFinal = false; // Reiniciamos el control
+        }
+
+        // FUNCIÓN MODIFICADA: Borra todo si es resultado, o uno por uno si estás escribiendo
+        function borrarUno() {
+            if (esResultadoFinal) {
+                pantalla.value = '';      // Borra todo por completo
+                esResultadoFinal = false; // Reiniciamos el control
+            } else {
+                pantalla.value = pantalla.value.slice(0, -1); // Borra solo el último dígito
+            }
+        }
+
+        function calcular() {
+            try {
+                // Si la pantalla está vacía, no hace nada
+                if (pantalla.value === '') return;
+
+                pantalla.value = eval(pantalla.value);
+                esResultadoFinal = true; // ¡Marcamos que lo que está en pantalla ya es el resultado!
+            } catch (error) {
+                pantalla.value = 'Error';
+                esResultadoFinal = true; // Se marca como resultado para poder borrar el error con un clic
+            }
+        }
+    </script>
+
+</body>
+</html>
